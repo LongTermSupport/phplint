@@ -2,14 +2,27 @@
 
 name: Docker
 
-on: push
+on:
+  push:
+    # The image is built from Dockerfile and entrypoint.sh; no Markdown reaches it.
+    paths:
+      - '**'
+      - '!**.md'
+      - '!docs/**'
+      - '**/CLAUDE.md'
+      - '**/AGENTS.md'
+
+# Each run publishes an image, so a running one is never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     - name: Extract branch name
       shell: bash
