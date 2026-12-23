@@ -1,0 +1,14 @@
+version: 1
+
+exceptions:
+  - id: actionsqaci.arm64Runner
+    path: .github/workflows/docker.yml
+    job: build
+    hazard: "The image is built and published from an amd64 runner only, so nothing here proves it builds on arm64"
+    scope: "Only the build job of docker.yml, which pushes one image per branch tag: an arm64 runner would replace the amd64 image"
+    decision: https://github.com/LongTermSupport/phplint/pull/1
+  - id: actionsqaci.arm64Runner
+    path: .github/workflows/build-phar.yml
+    hazard: "The PHAR is built and attached to a release from amd64 runners only, and is not run on arm64 first"
+    scope: "Only the two jobs of build-phar.yml, which package PHP source: the archive holds no compiled code for either architecture"
+    decision: https://github.com/LongTermSupport/phplint/pull/1
